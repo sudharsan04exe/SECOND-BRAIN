@@ -23,7 +23,7 @@ export function Signup(){
                 <div className='flex justify-start p-5 text-2xl'>Signup</div>
                 <Input ref={usernameRef}placeholder="Username"></Input>
                 <Input ref={passwordRef} placeholder="Password"></Input>
-                <div className="flex justify-center pt-4">
+                <div className="flex justify-center pt-4 pb-2">
                     <Button onClick={signup}loading={false} variant="primary" text="Signup"/>
                 </div>
 

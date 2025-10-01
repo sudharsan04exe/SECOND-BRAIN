@@ -3,7 +3,7 @@ import { Button } from '../components/Button'
 import {Input} from '../components/Input'
 import axios from 'axios';
 import { BACKEND_URL } from '../config';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 export function Signin(){
     const usernameRef=useRef<any>('');
     const passwordRef=useRef<any>('');
@@ -32,6 +32,15 @@ export function Signin(){
                 <div className="flex justify-center pt-4">
                     <Button onClick={signin} loading={false} variant="primary" text="Signin"/>
                 </div>
+                <div className="pt-4 text-center p-3">
+            <span className="text-gray-600">Don't have an account? </span>
+            <Link 
+              to="/signup" 
+              className="text-purple-600 hover:text-purple-800 underline"
+            >
+              Sign-up
+            </Link>
+          </div>
 
 
             </div>
