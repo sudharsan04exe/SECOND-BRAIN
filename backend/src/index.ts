@@ -115,6 +115,26 @@ app.post("/api/v1/createcontent", userMiddleware, async(req, res) => {
   }
 });
 
+// Add this endpoint after the signin endpoint
+app.get("/api/v1/me", userMiddleware, async(req, res) => {
+  try {
+    // @ts-ignore
+    const user = await UserModel.findById(req.userId).select('username');
+    if (!user) {
+      return res.status(404).json({ message: "User not found" });
+    }
+    
+    res.json({
+      user: {
+        id: user._id,
+        username: user.username
+      }
+    });
+  } catch (error) {
+    res.status(500).json({ message: "Server error" });
+  }
+});
+
 
 app.get("/api/v1/content",userMiddleware,async(req,res)=>{
     // @ts-ignore
