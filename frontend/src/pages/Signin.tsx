@@ -47,7 +47,7 @@ export function Signin() {
 
   return (
     <>
-      <div className="min-h-screen flex items-center justify-center bg-gray-50">
+      <div className="min-h-screen flex items-center justify-center bg-gray-400">
         <div className="p-8 bg-white rounded-lg border border-gray-200 max-w-sm w-full">
           <div className="w-full">
             <h2 className="text-center text-2xl">Signin</h2>
