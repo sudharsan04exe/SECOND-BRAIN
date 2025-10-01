@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+// import { useEffect, useState } from "react";
 import { Button } from "../components/Button";
 import { Card } from "../components/Card";
 import { Sidebar } from "../components/Sidebar";
@@ -9,9 +9,11 @@ import { useContent } from "../hooks/useContent";
 import { useAuth } from "../context/AuthContext";
 import axios from "axios";
 import { BACKEND_URL } from "../config";
+import { useEffect, useState } from "react";
 
 export function Dashboard() {
   const [modalOpen, setModalOpen] = useState(false);
+  const [filterType, setFilterType] = useState<"youtube" | "Twitter" | "all">("all");
   const { contents, refresh } = useContent();
   const { logout } = useAuth();
 
@@ -46,10 +48,15 @@ export function Dashboard() {
     }
   };
 
+  // Filter contents based on selected type
+  const filteredContents = filterType === "all" 
+    ? contents 
+    : contents.filter(content => content.type.toLowerCase() === filterType.toLowerCase());
+
   return (
     <>
       <div>
-        <div><Sidebar /></div>
+        <div><Sidebar onFilterChange={setFilterType} /></div>
         <div className='p-4 ml-72 min-h-screen bg-gray-100 border-2'>
           <CreateContentModal 
             Open={modalOpen} 
@@ -79,8 +86,8 @@ export function Dashboard() {
           </div>
           
           <div className="flex gap-2 flex-wrap">
-            {contents.map(({ _id, type, link, title }) => (
-              <Card key={_id} title={title} type={type} link={link} />
+            {filteredContents.map(({ _id, type, link, title }) => (
+              <Card key={_id} _id={_id} title={title} type={type} link={link} />
             ))}
           </div>
         </div>
